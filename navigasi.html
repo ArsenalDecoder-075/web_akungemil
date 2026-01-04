@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AkuNgemil - Dashboard Pegawai Kantin</title>
+
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css"
+    />
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding-top: 60px;
+      }
+
+      /* --- Navbar Styling (Meniru Sailor + Blur) --- */
+      .custom-navbar {
+        background-color: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(5px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        padding: 10px 0;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1030;
+      }
+      .navbar-logo {
+        height: 30px;
+        width: auto;
+      }
+
+      .navbar-nav .nav-link {
+        color: #495057 !important;
+        margin: 0 12px;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+      .navbar-nav .nav-link:hover {
+        color: #dc3545 !important;
+      }
+      .btn-custom-contact {
+        display: none;
+      }
+
+      /* --- Hero Section Styling --- */
+      .hero-section {
+        position: relative;
+        height: 85vh;
+        background: url("https://i.pinimg.com/1200x/e3/b6/bf/e3b6bf124f2adde2af34ca329537e957.jpg")
+          no-repeat center center;
+        background-size: cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+        margin-bottom: 0;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.65);
+      }
+
+      .hero-content {
+        z-index: 2;
+        max-width: 900px;
+        padding: 0 20px;
+        opacity: 0;
+        animation: fadeInDown 1s ease-out 0.3s forwards;
+      }
+
+      .hero-logo {
+        display: none;
+      }
+
+      .hero-content h2 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #ffffff;
+      }
+
+      .hero-content p {
+        font-size: 1.5rem;
+        font-weight: 300;
+        margin-bottom: 0;
+        line-height: 1.4;
+      }
+
+      .btn-get-started {
+        display: none;
+      }
+
+      /* --- Styling Bagian Ringkasan Fitur --- */
+      .features-section {
+        padding: 60px 0;
+        background-color: #f8f9fa;
+        box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.05);
+      }
+      .features-section h3 {
+        color: #dc3545;
+        font-weight: 700;
+        margin-bottom: 40px;
+        opacity: 0;
+        animation: fadeInUp 1s ease-out 0.2s forwards;
+      }
+      .feature-card {
+        padding: 30px;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+        min-height: 250px;
+        opacity: 0;
+        animation: fadeInUp 1s ease-out forwards;
+      }
+      .feature-card:nth-child(1) {
+        animation-delay: 0.3s;
+      }
+      .feature-card:nth-child(2) {
+        animation-delay: 0.5s;
+      }
+      .feature-card:nth-child(3) {
+        animation-delay: 0.7s;
+      }
+      .feature-card:nth-child(4) {
+        animation-delay: 0.9s;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+      .feature-card i {
+        font-size: 3rem;
+        color: #dc3545;
+        margin-bottom: 15px;
+      }
+      .feature-card h4 {
+        font-weight: 600;
+        color: #343a40;
+      }
+
+      /* --- BAGIAN Quick Services --- */
+      .quick-services-section {
+        padding: 80px 0;
+        background-color: white;
+        text-align: center;
+      }
+      .quick-services-section h3 {
+        color: #212529;
+        font-weight: 700;
+        margin-bottom: 50px;
+      }
+      .quick-service-icon {
+        font-size: 4rem;
+        color: #dc3545;
+        transition: color 0.3s;
+      }
+      .quick-service-item {
+        opacity: 0;
+        animation: fadeInRight 1s ease-out forwards;
+      }
+      .quick-service-item:nth-child(1) {
+        animation-delay: 0.3s;
+      }
+      .quick-service-item:nth-child(2) {
+        animation-delay: 0.5s;
+      }
+      .quick-service-item:nth-child(3) {
+        animation-delay: 0.7s;
+      }
+
+      .quick-service-item h4 {
+        font-weight: 600;
+        margin-top: 15px;
+      }
+
+      /* --- BAGIAN Call to Action (CTA) --- */
+      .cta-section {
+        background-color: #dc3545;
+        padding: 50px 0;
+        color: white;
+        text-align: center;
+        background-attachment: fixed;
+        background-image: url("https://images.unsplash.com/photo-1555547376-791b8a9d16a8");
+        background-position: center;
+        background-size: cover;
+        position: relative;
+      }
+      .cta-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(220, 53, 69, 0.85);
+      }
+      .cta-content {
+        position: relative;
+        z-index: 10;
+        opacity: 0;
+        animation: zoomIn 1s ease-out 0.5s forwards;
+      }
+      .cta-content h3 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .cta-button {
+        background-color: white;
+        color: #dc3545;
+        border: none;
+        border-radius: 50px;
+        padding: 12px 30px;
+        font-weight: 600;
+        text-transform: uppercase;
+        transition: background-color 0.3s, transform 0.3s;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+      .cta-button:hover {
+        background-color: #f8f9fa;
+        transform: translateY(-2px);
+      }
+
+      /* --- BAGIAN TAMBAHAN BARU 4: FOOTER --- */
+      .custom-footer {
+        background-color: #212529; /* Warna gelap untuk kontras */
+        color: #f8f9fa; /* Teks sangat terang */
+        padding: 40px 0 20px 0;
+        font-size: 0.9rem;
+      }
+      .footer-brand {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 15px;
+      }
+      .footer-links li a {
+        color: #adb5bd;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .footer-links li a:hover {
+        color: #dc3545;
+      }
+      .footer-links li {
+        margin-bottom: 8px;
+      }
+      .social-icon {
+        font-size: 1.5rem;
+        margin-right: 15px;
+        color: #adb5bd;
+        transition: color 0.3s;
+      }
+      .social-icon:hover {
+        color: #dc3545;
+      }
+      .footer-bottom {
+        border-top: 1px solid #343a40;
+        padding-top: 20px;
+        margin-top: 30px;
+      }
+      /* Ikon Keranjang Belanja (Fixed Bottom) */
+      .floating-cart {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+      }
+      .cart-button {
+        background-color: #dc3545; /* Merah menyala */
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s, background-color 0.3s;
+      }
+      .cart-button:hover {
+        background-color: #c82333;
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      /* --- Keyframes Animasi --- */
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes zoomIn {
+        from {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* --- Menyembunyikan Konten Asli --- */
+      .original-content {
+        display: none;
+      }
+    </style>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg custom-navbar">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <img
+            src="assets/images/akungemil-logo.png"
+            alt="AkuNgemil Logo"
+            class="navbar-logo"
+          />
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="produk.php">Produk</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pegawai.php">Pegawai</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="menu.php">Menu</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pencatatan_pesanan.php"
+                >Pencatatan Pesanan</a
+              >
+            </li>
+            <li class="nav-item ms-lg-3">
+              <a href="pencatatan_pesanan.php" class="btn btn-custom-contact">
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h2>Selamat Datang, Pegawai Kantin!</h2>
+        <p>
+          Kelola pesanan masuk, pantau ketersediaan stok, dan catat transaksi
+          harian dengan cepat dan akurat.
+        </p>
+      </div>
+    </div>
+
+    <div class="features-section">
+      <div class="container">
+        <h3 class="text-center">Fitur Utama untuk Efisiensi Kerja Anda</h3>
+        <div class="row">
+          <div class="col-md-3 mb-4">
+            <a href="produk.php" class="text-decoration-none text-dark">
+              <div class="feature-card text-center">
+                <i class="bi bi-box-seam"></i>
+                <h4>Manajemen Produk</h4>
+                <p class="text-muted">
+                  Kelola daftar produk, harga, dan update stok secara real-time.
+                </p>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-3 mb-4">
+            <a href="pegawai.php" class="text-decoration-none text-dark">
+              <div class="feature-card text-center">
+                <i class="bi bi-people"></i>
+                <h4>Data Pegawai</h4>
+                <p class="text-muted">
+                  Akses cepat dan kelola data seluruh pegawai kantin dan staf.
+                </p>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-3 mb-4">
+            <a href="menu.php" class="text-decoration-none text-dark">
+              <div class="feature-card text-center">
+                <i class="bi bi-journal-text"></i>
+                <h4>Daftar Menu</h4>
+                <p class="text-muted">
+                  Susun dan tampilkan daftar menu harian yang tersedia.
+                </p>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-3 mb-4">
+            <a
+              href="pencatatan_pesanan.php"
+              class="text-decoration-none text-dark"
+            >
+              <div class="feature-card text-center">
+                <i class="bi bi-receipt"></i>
+                <h4>Catat Transaksi</h4>
+                <p class="text-muted">
+                  Lakukan pencatatan pesanan dan transaksi harian dengan mudah.
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-services-section">
+      <div class="container">
+        <h3>Fokus Kerja Cepat</h3>
+        <div class="row">
+          <div class="col-md-4 quick-service-item">
+            <i class="bi bi-clock-history"></i>
+            <h4>Pencatatan Real-time</h4>
+            <p class="text-muted">
+              Waktu yang efisien untuk mencatat setiap transaksi tanpa hambatan.
+            </p>
+          </div>
+          <div class="col-md-4 quick-service-item">
+            <i class="bi bi-graph-up-arrow"></i>
+            <h4>Update Stok Instan</h4>
+            <p class="text-muted">
+              Monitor ketersediaan produk secara langsung setelah penjualan.
+            </p>
+          </div>
+          <div class="col-md-4 quick-service-item">
+            <i class="bi bi-check2-square"></i>
+            <h4>Validasi Pesanan</h4>
+            <p class="text-muted">
+              Konfirmasi setiap pesanan masuk dengan sekali klik.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <div class="cta-overlay"></div>
+      <div class="container cta-content">
+        <h3>Siap untuk Mulai Mengelola Kantin Hari Ini?</h3>
+        <p class="lead">
+          Klik tautan di bawah ini untuk langsung menuju halaman pencatatan
+          transaksi.
+        </p>
+        <a href="pencatatan_pesanan.php" class="btn cta-button">
+          Pergi ke Pencatatan Pesanan
+        </a>
+      </div>
+    </div>
+
+    <footer class="custom-footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <div class="footer-brand">AkuNgemil</div>
+            <p class="text-muted">
+              Sistem manajemen kantin digital untuk meningkatkan efisiensi dan
+              akurasi pencatatan transaksi harian pegawai.
+            </p>
+          </div>
+
+          <div class="col-md-4 mb-4">
+            <h5>Navigasi</h5>
+            <ul class="list-unstyled footer-links">
+              <li><a href="produk.php">Manajemen Produk</a></li>
+              <li><a href="pegawai.php">Data Pegawai</a></li>
+              <li><a href="menu.php">Daftar Menu</a></li>
+              <li><a href="pencatatan_pesanan.php">Pencatatan Pesanan</a></li>
+            </ul>
+          </div>
+
+          <div class="col-md-4 mb-4">
+            <h5>Hubungi Kami</h5>
+            <p class="text-muted mb-3">Email: support@akungemil.com</p>
+            <div>
+              <a href="#" class="social-icon bi bi-whatsapp"></a>
+              <a href="#" class="social-icon bi bi-instagram"></a>
+              <a href="#" class="social-icon bi bi-envelope"></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row footer-bottom text-center">
+          <div class="col-12">
+            <p class="mb-0 text-muted">
+              &copy; 2025 AkuNgemil. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      href="pencatatan_pesanan.php"
+      class="floating-cart"
+      title="Akses Cepat Pencatatan Pesanan"
+    >
+      <div class="cart-button">
+        <i class="bi bi-cart4"></i>
+      </div>
+    </a>
+
+    <div class="original-content">
+      <div class="container mt-5">
+        <div class="row justify-content-center">
+          <div class="col-md-6">
+            <div style="text-align: center">
+              <img
+                src="assets/images/akungemil-logo.png"
+                alt="AkuNgemil Logo"
+                style="max-width: 300px"
+              />
+            </div>
+
+            <div class="mt-4" style="text-align: center">
+              <h4>TEST | index akungemil</h4>
+
+              <div class="mt-4">
+                <a href="produk.php" class="btn btn-success"> produk </a>
+                <a href="pegawai.php" class="btn btn-danger"> pegawai </a>
+                <a href="menu.php" class="btn btn-warning"> menu </a>
+                <a href="pencatatan_pesanan.php" class="btn btn-primary">
+                  pencatatan pesanan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6Z+y9d4K9/8z1l/fG2Kx3LzY9P2RzD8e+K9S9K0v5wV3"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

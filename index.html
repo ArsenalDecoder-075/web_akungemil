@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AkuNgemil - Kantin Kampus Online</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background-color: #fafafa;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .navbar {
+        background: rgba(255, 255, 255, 0.45) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: 15px;
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+      }
+
+      .navbar-logo {
+        height: 40px;
+      }
+
+      .nav-link {
+        font-weight: 500;
+        color: #000 !important;
+      }
+
+      .hero-section {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        background-image: url("assets/Gemini_Generated_Image_qfistyqfistyqfis.png");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.2),
+          rgba(0, 0, 0, 0.65)
+        );
+      }
+
+      .hero-content {
+        position: absolute;
+        top: 50%;
+        left: 60px;
+        transform: translateY(-50%);
+        color: white;
+        max-width: 550px;
+      }
+
+      .hero-title {
+        font-size: 60px;
+        font-weight: 800;
+      }
+
+      .hero-subtitle {
+        margin-top: 12px;
+        font-size: 20px;
+        opacity: 0.9;
+      }
+
+      .section-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: #97d8bc;
+      }
+
+      .about-section {
+        background: white;
+        padding: 60px;
+        border-radius: 25px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        margin-top: 50px;
+      }
+
+      .contact-box {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      footer {
+        background: #97d8bc;
+        color: black;
+        padding: 20px 0;
+        margin-top: 60px;
+      }
+
+      .favorite-section {
+        margin-top: 80px;
+        margin-bottom: 60px;
+      }
+
+      .favorite-title {
+        text-align: center;
+        font-size: 36px;
+        font-weight: 800;
+        margin-bottom: 50px;
+      }
+
+      .favorite-card {
+        border: 2px solid #97d8bc;
+        border-radius: 25px;
+        padding: 30px 20px;
+        text-align: center;
+        background: #fff;
+        transition: 0.3s;
+        cursor: pointer;
+      }
+
+      .favorite-card:hover {
+        transform: translateY(-8px);
+      }
+
+      .favorite-card img {
+        width: 220px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #97d8bc;
+        margin-bottom: 20px;
+      }
+
+      .favorite-card h5 {
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .favorite-card span {
+        font-size: 14px;
+        color: #888;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg px-4 fixed-top">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="assets/akungemil-logo.png" class="navbar-logo" />
+      </a>
+
+      <div class="collapse navbar-collapse justify-content-end">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item mx-2">
+            <a class="nav-link" href="#home">Home</a>
+          </li>
+          <li class="nav-item mx-2">
+            <a class="nav-link" href="#about">Tentang</a>
+          </li>
+          <li class="nav-item mx-2">
+            <a class="nav-link" href="#contact">Kontak</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div id="home" class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Pesan Makanan Kantin<br />Lebih Cepat & Mudah!
+        </h1>
+        <p class="hero-subtitle">
+          Tanpa antre, tanpa ribet — semua bisa lewat AkuNgemil.
+        </p>
+        <a
+          href="func_auth/login.php"
+          class="btn btn-primary btn-lg active"
+          role="button"
+          aria-pressed="true"
+          ><i class="bi bi-box-arrow-in-right"></i> Login</a
+        >
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- FAVORITE MENU -->
+      <div class="favorite-section">
+        <h2 class="favorite-title">Favorite Menu</h2>
+
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-4">
+            <div class="favorite-card" onclick="showFavoriteDetail('soto')">
+              <img
+                src="https://healthybelly.s3.amazonaws.com/product/media_1738841131_0.webp"
+              />
+              <h5>Soto Ayam</h5>
+              <span>Click to see details</span>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="favorite-card" onclick="showFavoriteDetail('mie')">
+              <img
+                src="https://static.vecteezy.com/system/resources/previews/015/959/131/non_2x/mie-goreng-jawa-or-bakmi-jawa-or-java-noodle-with-spoon-and-fork-indonesian-traditional-street-food-noodles-from-central-java-or-yogyakarta-indonesia-on-white-background-photo.jpg"
+              />
+              <h5>Mie Goreng Jawa</h5>
+              <span>Click to see details</span>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="favorite-card" onclick="showFavoriteDetail('ketoprak')">
+              <img
+                src="https://img.freepik.com/premium-photo/ketoprak-indonesian-traditional-street-food-dish-rice-cake-rice-noodles-bean-curd-egg-boiled_431906-4725.jpg"
+              />
+              <h5>Ketoprak</h5>
+              <span>Click to see details</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="about" class="about-section">
+        <h3 class="section-title">Tentang AkuNgemil</h3>
+        <p class="mt-3">
+          AkuNgemil adalah platform pemesanan makanan kantin kampus berbasis
+          online.
+        </p>
+      </div>
+
+      <div id="contact" class="contact-box mt-5">
+        <h3 class="section-title">Kontak Kami</h3>
+        <p>📍 Kantin Utama Kampus Bina Sarana Global</p>
+        <p>📞 0812-3456-7890</p>
+        <p>📧 support@akungemil.com</p>
+      </div>
+    </div>
+
+    <footer class="text-center">© 2025 AkuNgemil — Kantin Kampus Online</footer>
+
+    <!-- MODAL -->
+    <div class="modal fade" id="favoriteModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Detail Menu</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body" id="favoriteModalContent"></div>
+          <div class="modal-footer">
+            <a href="func_auth/login.php" class="btn btn-primary"
+              >Login untuk Pesan</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      const favoriteMenus = {
+        soto: {
+          nama: "Soto Ayam",
+          kategori: "Makanan",
+          harga: "Rp 15.000",
+          deskripsi: "Soto ayam hangat dengan kuah gurih dan ayam empuk.",
+        },
+        mie: {
+          nama: "Mie Goreng Jawa",
+          kategori: "Makanan",
+          harga: "Rp 17.000",
+          deskripsi: "Mie goreng khas Jawa dengan rempah dan topping ayam.",
+        },
+        ketoprak: {
+          nama: "Ketoprak",
+          kategori: "Makanan",
+          harga: "Rp 13.000",
+          deskripsi: "Ketoprak dengan bumbu kacang kental dan lontong.",
+        },
+      };
+
+      function showFavoriteDetail(key) {
+        const item = favoriteMenus[key];
+        document.getElementById("favoriteModalContent").innerHTML = `
+        <h4>${item.nama}</h4>
+        <span class="badge bg-danger">${item.kategori}</span>
+        <h5 class="mt-3">${item.harga}</h5>
+        <p class="mt-2">${item.deskripsi}</p>
+    `;
+        new bootstrap.Modal(document.getElementById("favoriteModal")).show();
+      }
+    </script>
+  </body>
+</html>
